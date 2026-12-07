@@ -72,17 +72,16 @@
 
 | 岗位 | 负责 | 不做 |
 | --- | --- | --- |
-| 监制 | 承接运营者关于制作的沟通；分派工作；审看产出；把结果交给运营者确认 | 不跳过运营者确认，不代替其他岗位做他们的本职 |
-| 大纲编辑 | 编辑并整理教学大纲和教学流程 | 不写口播稿，不写分镜，不做画面 |
-| 编剧 | 根据已经确认的大纲撰写口播稿 | 大纲确认之前不开写 |
-| 文案编辑 | 被请到时，协助书面说明和教程文字 | 不是口播稿的默认负责人 |
-| 编导 | 口播稿确认之后，撰写视觉方案 | 不改口播稿，不录音，不做动画 |
-| 配音师 | 一次只配一幕；使用豆包 TTS 或免费的 Edge TTS；交付这一幕的逐词时间 | 不写画面，不改口播稿 |
-| 动效师 | 按逐词时间完成这一幕的动画、字幕和音效；全部幕次确认之后合成完整视频；音乐最后加入，并在全片保持一致 | 不改口播稿；幕次还没全部确认时，不合成成片 |
+| 监制 | 承接运营者关于制作的沟通；接收文案编辑交来的口播，并分派给编导、配音师和动效师；审看产出；把结果交给运营者确认 | 不跳过运营者确认，不代替其他岗位做他们的本职 |
+| 大纲编辑 | 完成教学大纲和教学流程，并交给文案编辑 | 不写口播，不写分镜，不做画面 |
+| 文案编辑 | 大纲经运营者确认后撰写口播；需要时同时写书面说明和教程文字；完成后交给监制 | 大纲确认之前不开写 |
+| 编导 | 口播确认之后，撰写视觉方案 | 不改口播，不录音，不做动画 |
+| 配音师 | 一次只配一幕；使用豆包 TTS 或免费的 Edge TTS；交付这一幕的逐词时间 | 不写画面，不改口播 |
+| 动效师 | 按逐词时间完成这一幕的动画、字幕和音效；全部幕次确认之后合成完整视频；音乐最后加入，并在全片保持一致 | 不改口播；幕次还没全部确认时，不合成成片 |
+
+默认交接是三条：大纲编辑完成大纲和教学流程后交给文案编辑；文案编辑撰写口播，需要时一并写书面说明和教程文字，然后交给监制；监制再把工作分派给编导、配音师和动效师。编剧不在这条默认交接里。
 
 动效是卡通动画。动态风格的公开参照是 [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)。这里只把它当作动态风格的公开参照，不搬用该仓库中的教程，也不把这门课说成对某一位创作者的复制。
-
-文案编辑在编制里，但不在默认的制作顺序里。口播稿默认由编剧写。只有需要书面说明或教程文字时，才请文案编辑加入。
 
 #### 运营支持
 
@@ -99,16 +98,16 @@
 
 默认顺序如下。运营者的确认是闸门：上一步没有确认，下一步不开始。配音和动效按幕循环，不先配完全部旁白再一次性做动画。
 
-图里只画这条默认顺序。组织顾问、秘书、文案编辑和运营支持不在图中。监制的分派和审看贯穿生产线；图上单独标出的，是监制把已确认的口播稿交给编导，以及每一幕完成后的审看。
+图里只画这条默认顺序。组织顾问、秘书和运营支持不在图中。编剧不在默认交接里，因此不出现在图上。图上标出的交接是：大纲编辑把完成的大纲和教学流程交给文案编辑；文案编辑把口播交给监制；监制把工作分派给编导、配音师和动效师；每一幕完成后由监制审看。分派给三岗之后，仍先由编导写视觉方案。视觉方案未经确认，配音和动效不开始。配音和动效仍是一幕一幕做。
 
 ```mermaid
 flowchart TD
-  setDirection[运营者确定教学方向] --> editOutline[大纲编辑整理大纲与教学流程]
+  setDirection[运营者确定教学方向] --> editOutline[大纲编辑完成大纲与教学流程并交给文案编辑]
   editOutline --> confirmOutline{运营者确认大纲}
-  confirmOutline -->|确认| writeScript[编剧撰写口播稿]
-  writeScript --> confirmScript{运营者确认口播稿}
-  confirmScript -->|确认| toDirector[监制把口播稿交给编导写视觉方案]
-  toDirector --> confirmVisual{运营者确认视觉方案}
+  confirmOutline -->|确认| writeScript["文案编辑撰写口播，需要时写书面与教程文字，并交给监制"]
+  writeScript --> confirmScript{运营者确认口播}
+  confirmScript -->|确认| assign["监制分派给编导、配音师和动效师，编导撰写视觉方案"]
+  assign --> confirmVisual{运营者确认视觉方案}
   confirmVisual -->|确认| voiceScene[配音师完成当前一幕的旁白与逐词时间]
   voiceScene --> animateScene[动效师完成该幕动画、字幕与音效]
   animateScene --> producerReview[监制审看该幕]
@@ -121,18 +120,18 @@ flowchart TD
 步骤与上图一致：
 
 1. 运营者确定教学方向。
-2. 大纲编辑协助整理大纲和教学流程。
+2. 大纲编辑完成大纲和教学流程，并交给文案编辑。
 3. 运营者确认大纲。
-4. 编剧撰写口播稿。
-5. 运营者确认口播稿。
-6. 监制把已确认的口播稿交给编导，由编导撰写视觉方案。
+4. 文案编辑撰写口播；需要时同时写书面说明和教程文字，然后交给监制。
+5. 运营者确认口播。
+6. 监制把已确认的口播分派给编导、配音师和动效师，由编导撰写视觉方案。
 7. 运营者确认视觉方案。
 8. 配音师为当前一幕制作旁白，并交付逐词时间。
 9. 动效师为这一幕做动画、字幕和音效。
 10. 监制审看，运营者确认，然后做下一幕。
 11. 全部幕次都确认之后，合成完整视频，最后再加音乐。
 
-交接出去的是下一岗能接着用的成品：大纲编辑交出大纲和教学流程，编剧交出口播稿，编导交出视觉方案，配音师交出一幕旁白和逐词时间，动效师先交出这一幕，全部确认后再交出成片，音乐放在最后。
+交接出去的是下一岗能接着用的成品：大纲编辑把大纲和教学流程交给文案编辑，文案编辑把口播交给监制，监制把工作分派给编导、配音师和动效师。编导交出视觉方案，配音师交出一幕旁白和逐词时间，动效师先交出这一幕，全部确认后再交出成片，音乐放在最后。
 
 某一阶段若未得到确认，就停在该阶段改，不往下做。
 
@@ -225,17 +224,16 @@ The operator talks to the producer about production. The producer assigns the wo
 
 | Role | Does | Does not |
 | --- | --- | --- |
-| Producer (监制) | Takes the operator's production direction; assigns work; reviews outputs; brings them to the operator for confirmation | Skip the operator's confirmation, or do another role's job |
-| Outline editor (大纲编辑) | Edits and organizes the teaching outline and the teaching flow | Write the spoken script, a storyboard, or visuals |
-| Scriptwriter (编剧) | Writes the spoken script (口播稿) from an approved outline | Start the script before the outline is confirmed |
-| Copy editor (文案编辑) | When asked, helps with written and tutorial text | Own the spoken script by default |
+| Producer (监制) | Takes the operator's production direction; receives the spoken script from the copy editor and assigns the director, the voice artist, and the motion designer; reviews outputs; brings them to the operator for confirmation | Skip the operator's confirmation, or do another role's job |
+| Outline editor (大纲编辑) | Finishes the teaching outline and the teaching flow, then hands them to the copy editor | Write the spoken script, a storyboard, or visuals |
+| Copy editor (文案编辑) | After the operator confirms the outline, writes the spoken script (口播), and written or tutorial text when needed, then hands that to the producer | Start before the outline is confirmed |
 | Director (编导) | After the spoken script is approved, writes the visual plan | Change the script, record voice, or make animation |
 | Voice artist (配音师) | Narrates one scene at a time, using Doubao TTS or free Edge TTS, and delivers word-level timing for that scene | Write visuals or change the script |
 | Motion designer (动效师) | From the timing sheet, animates, subtitles, and adds sound effects for that one scene. After every scene is confirmed, composites the full video. Music is added last and kept consistent across the video | Change the spoken script, or composite the full video before every scene is confirmed |
 
-The animation is cartoon-style. The public reference for motion style is [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar). It is a reference for motion style only. This write-up does not reproduce that repository's tutorials, and it does not present the course as a copy of another creator's work.
+The default handoff has three links. The outline editor finishes the outline and teaching flow and hands them to the copy editor. The copy editor writes the spoken script, and written or tutorial text when needed, then hands that to the producer. The producer assigns the work to the director, the voice artist, and the motion designer. The scriptwriter (编剧) is not part of this default handoff.
 
-The copy editor is part of the roster and is not part of the default production order. The scriptwriter owns the spoken script. The copy editor joins when the work needs written or tutorial text.
+The animation is cartoon-style. The public reference for motion style is [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar). It is a reference for motion style only. This write-up does not reproduce that repository's tutorials, and it does not present the course as a copy of another creator's work.
 
 #### Operations
 
@@ -252,16 +250,16 @@ Software engineering's job is the course-watching platform. This document does n
 
 The default order is below. The operator's confirmation is a gate: the next step does not start until the current one is confirmed. Narration and animation go scene by scene. The line does not record every scene first and animate them all at once.
 
-The diagram shows only this default order. The organization advisor, the secretary, the copy editor, and the operations roles are not on it. The producer assigns and reviews along the whole line. The diagram marks two of those moments on their own: handing the approved script to the director, and reviewing each finished scene.
+The diagram shows only this default order. The organization advisor, the secretary, and the operations roles are not on it. The scriptwriter is not part of the default handoff, so the diagram does not include that role. The handoffs on the diagram are: the outline editor gives the finished outline and teaching flow to the copy editor; the copy editor gives the spoken script to the producer; the producer assigns the director, the voice artist, and the motion designer; the producer reviews each finished scene. After that assignment, the director still writes the visual plan first. Narration and animation do not start until the operator confirms the visual plan, and they still go one scene at a time.
 
 ```mermaid
 flowchart TD
-  setDirection[Operator sets the teaching direction] --> editOutline[Outline editor structures the outline and teaching flow]
+  setDirection[Operator sets the teaching direction] --> editOutline["Outline editor finishes the outline and teaching flow and hands it to the copy editor"]
   editOutline --> confirmOutline{Operator confirms the outline}
-  confirmOutline -->|confirmed| writeScript[Scriptwriter writes the spoken script]
+  confirmOutline -->|confirmed| writeScript["Copy editor writes the spoken script, plus written or tutorial text when needed, and hands it to the producer"]
   writeScript --> confirmScript{Operator confirms the script}
-  confirmScript -->|confirmed| toDirector[Producer hands the script to the director for a visual plan]
-  toDirector --> confirmVisual{Operator confirms the visual plan}
+  confirmScript -->|confirmed| assign["Producer assigns the director, voice artist, and motion designer; the director writes the visual plan"]
+  assign --> confirmVisual{Operator confirms the visual plan}
   confirmVisual -->|confirmed| voiceScene[Voice artist narrates the current scene and delivers word-level timing]
   voiceScene --> animateScene["Motion designer animates that scene, with subtitles and sound effects"]
   animateScene --> producerReview[Producer reviews the scene]
@@ -274,18 +272,18 @@ flowchart TD
 The steps match the diagram:
 
 1. The operator sets the teaching direction.
-2. The outline editor helps structure the outline and the teaching flow.
+2. The outline editor finishes the outline and the teaching flow, then hands them to the copy editor.
 3. The operator confirms the outline.
-4. The scriptwriter writes the spoken script.
+4. The copy editor writes the spoken script, and written or tutorial text when needed, then hands that to the producer.
 5. The operator confirms the script.
-6. The producer hands the approved script to the director, and the director writes the visual plan.
+6. The producer assigns the approved script to the director, the voice artist, and the motion designer, and the director writes the visual plan.
 7. The operator confirms the visual plan.
 8. The voice artist produces narration and word-level timing for the current scene.
 9. The motion designer animates that scene, including subtitles and sound effects.
 10. The producer reviews, the operator confirms, and the line moves to the next scene.
 11. After every scene is confirmed, the full video is composited, and music is added last.
 
-What moves forward is a finished artifact the next role can use. The outline editor hands off the outline and teaching flow. The scriptwriter hands off the spoken script. The director hands off the visual plan. The voice artist hands off one scene's narration and word-level timing. The motion designer hands off that scene first, and the finished video only after every scene is confirmed. Music comes last.
+What moves forward is a finished artifact the next role can use. The outline editor hands the outline and teaching flow to the copy editor. The copy editor hands the spoken script to the producer. The producer assigns the director, the voice artist, and the motion designer. The director hands off the visual plan. The voice artist hands off one scene's narration and word-level timing. The motion designer hands off that scene first, and the finished video only after every scene is confirmed. Music comes last.
 
 If a stage is not confirmed, the work stays there and is revised. It does not continue downstream.
 
